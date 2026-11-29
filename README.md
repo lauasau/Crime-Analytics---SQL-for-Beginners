@@ -225,3 +225,35 @@ ORDER BY incident_count DESC;
 | Weapons Violation | 9 |
 
 The rule to remember: every column in ```SELECT``` must either be inside an aggregate function or appear in ```GROUP BY```. Change the grouping column to district and the same pattern gives West 48, Central 45, South 38, East 38 and North 31.
+
+
+### Several statistics at once
+```SQL
+SELECT supervision_type,
+       COUNT(*) AS offenders,
+       CAST(AVG(prior_convictions * 1.0) AS DECIMAL(5, 2)) AS avg_priors,
+       MAX(prior_convictions) AS max_priors
+FROM offenders
+GROUP BY supervision_type;
+```
+
+| supervision_type | offenders | avg_priors | max_priors |
+| --- | --- | --- | --- |
+| None | 20 | 2.20 | 6 |
+| Parole | 15 | 3.67 | 7 |
+| Probation | 25 | 2.12 | 6
+
+The ```* 1.0``` matters: in SQL Server, ```AVG``` of a whole-number column returns a whole number (2 instead of 2.2). Multiplying by 1.0 keeps the decimals, and ```CAST(... AS DECIMAL(5, 2))``` rounds to two places.
+
+### HAVING: Filter the groups
+```WHERE``` filters rows before grouping. ```HAVING``` filters groups after the counting is done, so it is the only place you can test an aggregate.
+```SQL
+SELECT offense_type, COUNT(*) AS n
+FROM incidents
+GROUP BY offense_type
+HAVING COUNT(*) >= 20
+ORDER BY n DESC;
+```
+This keeps the five offense types with 20 or more incidents: Larcent (34), Vandalism (28), Simple Assault (25), Drug Possession (25), and Motor Vehicle Theft (22). 
+
+### Grouping by month
