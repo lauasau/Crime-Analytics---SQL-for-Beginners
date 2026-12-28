@@ -8,8 +8,6 @@ This guide includes six mini lessons, then practice problems with an answer key.
 - The practice script ```cj_practice_sqlserver.sql```. Open the file in a query window and run it once. Doing so will create a database called ```cj_practice``` and builds and fills all four tables.
 - After that, open a new query window. Make sure that ```cj_practice``` is the selected database (or start with USE ```cj_practice;```), paste a query and press execute (F5).
 
-This guide uses SQL Server's dialect, T-SQL. PostgreSQL, MySQL and SQLite read almost the same. The differences are small and flagged where they matter (mainly limiting rows with ```TOP``` versus ```LIMIT```, and date functions). 
-
 ## :open_file_folder: The Data
 Everything in this database is randomly generated. No row describes a real person, case or agency.
 
